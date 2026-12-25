@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mcp-mysql": {
+      "command": "node",
+      "args": ["{项目路径}/build/index.js"],
+      "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "your_password",
+        "MYSQL_DATABASE": "your_database"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "mcp-mysql-y",
+  "version": "1.0.0",
+  "description": "A Model Context Protocol (MCP) server for MySQL with query, insert, update and DDL support",
+  "type": "module",
+  "bin": {
+    "mcp-mysql": "./build/index.js"
+  },
+  "files": [
+    "build/index.js"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mysql",
+    "database",
+    "model-context-protocol",
+    "mcp-server",
+    "mysql-mcp",
+    "cursor",
+    "claude"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
