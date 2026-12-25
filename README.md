@@ -14,15 +14,41 @@
 
 ## 🚀 快速开始
 
-### Cursor 用户（推荐）⭐
+在 Cursor 中使用本服务需要 Node.js 22 或更高版本。以下两种启动方式任选其一。
 
-**完整配置指南：** 📄 [CURSOR_SETUP.md](CURSOR_SETUP.md)
+### 方式一：通过 npx 启动（推荐）
 
-**快速开始：** 📄 [QUICKSTART.md](QUICKSTART.md)
+Cursor 可以通过 `npx` 直接运行 npm 上的 [mcp-mysql-y](https://www.npmjs.com/package/mcp-mysql-y)，无需下载源码或手动编译。
 
-### 1. 安装依赖并编译（一次性）
+打开 Cursor 的全局配置文件 `~/.cursor/mcp.json`，填入以下配置。如果已有其他 MCP 服务，只需将 `mcp-mysql` 条目添加到现有的 `mcpServers` 中。
 
-请使用 Node.js 22 或更高版本，并将下文中的 `{项目路径}` 替换为项目根目录的绝对路径。
+```json
+{
+  "mcpServers": {
+    "mcp-mysql": {
+      "command": "npx",
+      "args": ["-y", "mcp-mysql-y"],
+      "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "mcp_user",
+        "MYSQL_PASSWORD": "your_password",
+        "MYSQL_DATABASE": "your_database"
+      }
+    }
+  }
+}
+```
+
+将 `env` 中的示例值替换为实际连接信息。连接远程数据库时，将 `MYSQL_HOST` 改为数据库的域名或 IP 地址。建议使用权限受限的专用账号，不要分享包含真实密码的配置文件。
+
+保存后重启 Cursor，即可在对话中尝试“请列出当前数据库中的所有表”。
+
+### 方式二：从本地源码启动
+
+#### 1. 安装依赖并编译（一次性）
+
+将下文中的 `{项目路径}` 替换为项目根目录的绝对路径。
 
 ```bash
 cd "{项目路径}"
@@ -30,9 +56,9 @@ npm install
 npm run build
 ```
 
-### 2. 配置 Cursor
+#### 2. 配置 Cursor
 
-编辑 Cursor 的 MCP 配置文件（`~/.cursor/mcp_settings.json`）：
+编辑 Cursor 的 MCP 配置文件（`~/.cursor/mcp.json`）：
 
 **本地数据库：**
 
@@ -76,11 +102,11 @@ npm run build
 
 **切换数据库：** 只需修改 `env` 中的配置，保存后重启 Cursor。
 
-### 3. 重启 Cursor
+#### 3. 重启 Cursor
 
 完全退出（`Cmd + Q`）并重新打开 Cursor。
 
-### 4. 开始使用
+### 开始使用
 
 在对话中使用自然语言操作数据库：
 
@@ -260,8 +286,8 @@ Claude 会自动调用对应的 MCP 工具完成操作。
 ### 工具未显示
 
 1. 检查配置文件 JSON 格式是否正确
-2. 确认项目已编译：`npm run build`
-3. 验证 `args` 中的路径是否正确
+2. 使用 npx 时，确认 Cursor 能找到 `npx`，且 `args` 中的包名为 `mcp-mysql-y`
+3. 使用本地源码时，确认已执行 `npm run build`，且 `args` 指向编译后的 `build/index.js`
 4. 完全重启 Claude Desktop 或 Cursor
 
 ### 数据库连接失败
